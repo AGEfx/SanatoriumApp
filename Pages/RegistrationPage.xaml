@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SanatoriumApp.Pages.RegistrationPage"
+             Title="Регистрация">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" VerticalOptions="Center" Spacing="16">
+            <Label Text="Создание аккаунта"
+                   FontSize="22" FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="#E0E0E0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="12">
+                    <Entry x:Name="FullNameEntry" Placeholder="ФИО" />
+                    <Entry x:Name="LoginEntry" Placeholder="Логин" />
+                    <Entry x:Name="PasswordEntry" Placeholder="Пароль" IsPassword="True" />
+                    <Entry x:Name="ConfirmPasswordEntry" Placeholder="Повторите пароль" IsPassword="True" />
+
+                    <Button Text="Создать аккаунт" Clicked="OnCreateAccountClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

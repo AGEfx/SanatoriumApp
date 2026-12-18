@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SanatoriumApp.Pages.ProceduresPage"
+             Title="Назначенные процедуры">
+    <Grid RowDefinitions="*, Auto" Padding="16" RowSpacing="12">
+        <CollectionView x:Name="ProceduresList" Grid.Row="0" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{StaticResource CardBackground}"
+                            Stroke="#E0E0E0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="16" Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Room}" TextColor="Gray" />
+                                <Label Text="{Binding DurationMin, StringFormat='Длительность: {0} мин'}"
+                                       FontSize="14" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Записаться"
+                                    VerticalOptions="Center"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnBookClicked" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="Моё расписание"
+                Clicked="OnMyAppointmentsClicked" />
+    </Grid>
+</ContentPage>
